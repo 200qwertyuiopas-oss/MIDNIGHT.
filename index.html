@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="MIDNIGHT Codenames — العب مع أعضاء الكلان في غرف خاصة.">
+  <title>MIDNIGHT — Codenames</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" id="brandHome" aria-label="MIDNIGHT الرئيسية">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MIDNIGHT</span>
+    </a>
+    <nav class="main-nav">
+      <button class="nav-link active" id="homeNav" type="button">الرئيسية</button>
+      <button class="nav-link" id="playNav" type="button">اللعب</button>
+    </nav>
+    <button class="profile-button" id="openProfile" type="button">
+      <img class="avatar avatar-small" id="headerAvatar" src="./avatars/ghost.svg" alt="">
+      <span id="headerName">لاعب</span>
+      <span class="chevron">⌄</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <div id="setupNotice" class="setup-notice hidden" role="status">
+      <strong>باقي إعداد Firebase لمرة واحدة</strong>
+      <p>أضف إعدادات مشروع Firebase في ملف <code>firebase-config.js</code>، ثم فعّل تسجيل الدخول المجهول وقاعدة Realtime Database. التفاصيل في README.</p>
+    </div>
+    <section id="homeView" class="view">
+      <section class="welcome-strip">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="status-dot"></span> مساحة اللعب الخاصة بالكلان</p>
+          <h1>اجمع فريقك، <span>وابدأ اللعب.</span></h1>
+          <p class="welcome-description">غرف خاصة، كلمات ذكية، ومنافسة بين الأحمر والأزرق. أرسل رابط الغرفة وخلي أصحابك يدخلون معك.</p>
+          <div class="welcome-meta">
+            <span><i class="mini-dot purple"></i> غرف برابط خاص</span>
+            <span><i class="mini-dot green"></i> تحديث مباشر</span>
+            <span><i class="mini-dot orange"></i> بدون تسجيل معقد</span>
+          </div>
+        </div>
+        <div class="welcome-stamp" aria-hidden="true">
+          <span class="stamp-line">M</span>
+          <span class="stamp-caption">PLAY TOGETHER</span>
+        </div>
+      </section>
+
+      <div class="home-grid">
+        <section class="panel create-panel" id="createPanel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">ابدأ جلسة جديدة</span><h2>أنشئ غرفة</h2></div>
+            <span class="heading-icon">＋</span>
+          </div>
+          <p class="panel-description">سمّ غرفتك واختر لغة الكلمات. تقدر تضيف كلمات خاصة بالكلان.</p>
+          <form id="createRoomForm" class="stack-form">
+            <label for="roomName">اسم الغرفة</label>
+            <input id="roomName" maxlength="30" placeholder="مثلاً: جلسة آخر الليل" autocomplete="off" required>
+            <label for="wordLanguage">لغة الكلمات</label>
+            <select id="wordLanguage"><option value="en">English</option><option value="ar">العربية</option></select>
+            <label for="customWords">كلمات خاصة <span class="optional">اختياري</span></label>
+            <textarea id="customWords" rows="3" maxlength="1200" placeholder="اكتب الكلمات، كل كلمة في سطر..."></textarea>
+            <p class="field-hint">تدخل كلماتك مع الكلمات الجاهزة لإكمال لوحة من 25 بطاقة.</p>
+            <button class="button button-primary button-full" type="submit">إنشاء الغرفة <span class="button-arrow">←</span></button>
+          </form>
+        </section>
+
+        <section class="panel join-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">وصلك رابط دعوة؟</span><h2>ادخل غرفة</h2></div>
+            <span class="heading-icon join-icon">↗</span>
+          </div>
+          <p class="panel-description">افتح رابط الدعوة مباشرة أو اكتب رمز الغرفة هنا.</p>
+          <form id="joinRoomForm" class="stack-form join-form">
+            <label for="roomCode">رمز الغرفة</label>
+            <input id="roomCode" class="code-input" maxlength="8" placeholder="مثلاً: M7K2PQ" autocomplete="off" dir="ltr">
+            <button class="button button-secondary button-full" type="submit">دخول الغرفة <span class="button-arrow">←</span></button>
+          </form>
+          <div class="join-divider"><span></span><small>قبل اللعب</small><span></span></div>
+          <div class="tip-box"><span class="tip-icon">✦</span><p>اختر اسمك وصورتك، وبعدها حدد الفريق والدور: قائد التجسس أو لاعب التخمين.</p></div>
+          <div class="online-note"><span class="online-pulse"></span> الغرف لا تظهر للعامة؛ الدخول يكون بالرابط أو الرمز</div>
+        </section>
+
+        <section class="panel feature-panel">
+          <div class="feature-topline"><span class="section-kicker">اللعبة الحالية</span><span class="feature-tag">CLAN GAME</span></div>
+          <div class="feature-content">
+            <div><h3>Codenames</h3><p>قائد الفريق يعطي تلميحاً من كلمة ورقم، وفريقه يحاول اكتشاف الكلمات الصحيحة.</p><button class="text-link" id="howToPlay" type="button">طريقة اللعب <span>←</span></button></div>
+            <div class="mini-board" aria-hidden="true"><i class="tile t-neutral"></i><i class="tile t-blue"></i><i class="tile t-red"></i><i class="tile t-neutral"></i><i class="tile t-blue"></i><i class="tile t-red"></i><i class="tile t-neutral"></i><i class="tile t-blue"></i><i class="tile t-neutral"></i><i class="tile t-red"></i><i class="tile t-blue"></i><i class="tile t-neutral"></i><i class="tile t-neutral"></i><i class="tile t-red"></i><i class="tile t-blue"></i></div>
+          </div>
+        </section>
+
+        <section class="panel quick-panel">
+          <div class="panel-heading compact-heading"><div><span class="section-kicker">سهلة وسريعة</span><h2>كيف تبدأ؟</h2></div><span class="heading-icon trophy-icon">✦</span></div>
+          <div class="steps-list">
+            <div class="step-row"><b>01</b><span><strong>أنشئ غرفة</strong><small>اختر اسماً وكلماتكم المفضلة.</small></span></div>
+            <div class="step-row"><b>02</b><span><strong>أرسل الرابط</strong><small>أصحابك يدخلون من أجهزتهم.</small></span></div>
+            <div class="step-row"><b>03</b><span><strong>اختاروا الأدوار</strong><small>كوّنوا فريقين وابدأوا الجولة.</small></span></div>
+          </div>
+        </section>
+      </div>
+      <footer class="site-footer"><span class="footer-brand">MIDNIGHT</span><span>مساحة الكلان. لعب أكثر، تعقيد أقل.</span><span>© 2026</span></footer>
+    </section>
+
+    <section id="roomView" class="view hidden"><div id="roomContent"></div></section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal profile-modal">
+      <button class="modal-close" id="closeProfile" type="button" aria-label="إغلاق">×</button>
+      <span class="section-kicker">ملف اللاعب</span>
+      <h2 id="profileModalTitle">اختر اسمك وصورتك</h2>
+      <p class="modal-description">الاسم والصورة اللي تختارها بيظهرون لأصحابك داخل الغرف.</p>
+      <form id="profileForm" class="stack-form">
+        <label for="playerName">اسم اللاعب</label>
+        <input id="playerName" maxlength="20" placeholder="اكتب أي اسم" autocomplete="nickname" required>
+        <label>صور جاهزة</label>
+        <div class="avatar-picker" id="avatarPicker"></div>
+        <label for="avatarFile">أو ارفع صورتك</label>
+        <input id="avatarFile" class="file-input" type="file" accept="image/png,image/jpeg,image/webp">
+        <p class="field-hint">الصور المرفوعة تُصغّر تلقائياً حتى تكون خفيفة.</p>
+        <button class="button button-primary button-full" type="submit">حفظ الملف الشخصي</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

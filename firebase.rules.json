@@ -1,0 +1,38 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || data.child('hostUid').val() === auth.uid)"
+        },
+        "players": {
+          ".read": "auth != null && data.child(auth.uid).exists()",
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomCode).child('players').child(auth.uid).exists())",
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($roomCode).child('meta').exists()"
+          }
+        },
+        "game": {
+          ".read": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).exists()"
+        },
+        "keys": {
+          ".read": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).child('role').val() === 'spymaster'",
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('meta').child('hostUid').val() === auth.uid",
+          "$index": {
+            ".read": "auth != null && (root.child('rooms').child($roomCode).child('players').child(auth.uid).child('role').val() === 'spymaster' || root.child('rooms').child($roomCode).child('game').child('cards').child($index).child('revealed').val() === true)"
+          }
+        },
+        "chat": {
+          ".read": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).exists()"
+        },
+        "logs": {
+          ".read": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).exists()",
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).exists()"
+        }
+      }
+    }
+  }
+}
